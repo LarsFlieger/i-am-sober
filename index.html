@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>I am Sober</title>
+    <meta name="theme-color" content="#0ea5e9">
+    <style>
+        :root {
+            --bg: #0b1220;
+            /* deep slate */
+            --panel: #0f172a;
+            /* slate-900 */
+            --panel-2: #111827;
+            /* #1f2937 darker */
+            --text: #e5e7eb;
+            /* gray-200 */
+            --muted: #9ca3af;
+            /* gray-400 */
+            --primary: #0ea5e9;
+            /* sky-500 */
+            --primary-2: #22d3ee;
+            /* cyan-400 */
+            --success: #22c55e;
+            /* green-500 */
+            --danger: #ef4444;
+            /* red-500 */
+            --warning: #f59e0b;
+            /* amber-500 */
+            --ring: rgba(34, 211, 238, .25);
+            --shadow: 0 10px 30px rgba(2, 6, 23, .35), 0 4px 8px rgba(2, 6, 23, .2);
+            --radius: 16px;
+            --radius-lg: 22px;
+            --maxw: 780px;
+            /* keeps things tidy on desktop */
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            color: var(--text);
+            background-color: var(--bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .app {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            min-height: 100dvh;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+        }
+
+        header.appbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: linear-gradient(135deg, rgba(14, 165, 233, .25), rgba(34, 211, 238, .15)), rgba(2, 6, 23, .45);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(148, 163, 184, .12);
+        }
+
+        .appbar__inner {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px clamp(12px, 4vw, 20px);
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: conic-gradient(from 160deg, var(--primary), var(--primary-2), var(--primary));
+            display: grid;
+            place-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .logo svg {
+            filter: drop-shadow(0 3px 8px rgba(14, 165, 233, .35));
+        }
+
+        .title {
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            font-size: 1.1rem;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: .8rem;
+        }
+
+        main {
+            padding: 16px;
+            padding-bottom: 84px;
+        }
+
+        .hero {
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, rgba(14, 165, 233, .18), rgba(34, 211, 238, .08));
+            border: 1px solid rgba(148, 163, 184, .18);
+            box-shadow: var(--shadow);
+            padding: 20px 18px;
+        }
+
+        .hero h1 {
+            margin: 2px 0 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #e7f0ff;
+        }
+
+        .hero .since {
+            color: var(--muted);
+            font-size: .85rem;
+        }
+
+        .counter {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: end;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .counter .days {
+            font-size: clamp(40px, 15vw, 72px);
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            background: linear-gradient(180deg, #fff, #c7e9ff 55%, #9bdfff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 14px 35px rgba(34, 211, 238, .15);
+        }
+
+        .counter .label {
+            color: #cfe8ff;
+            font-size: .95rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn {
+            appearance: none;
+            border: 0;
+            padding: 14px 16px;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .06s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+        .btn:active {
+            transform: translateY(1px) scale(.99);
+        }
+
+        .btn-primary {
+            background: linear-gradient(180deg, rgba(14, 165, 233, .22), rgba(14, 165, 233, .12));
+            color: #e6f7ff;
+            border: 1px solid rgba(14, 165, 233, .35);
+            box-shadow: 0 6px 16px rgba(14, 165, 233, .26);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 10px 22px rgba(14, 165, 233, .32);
+        }
+
+        .btn-danger {
+            background: linear-gradient(180deg, rgba(239, 68, 68, .18), rgba(239, 68, 68, .12));
+            color: #fee2e2;
+            border: 1px solid rgba(239, 68, 68, .35);
+            box-shadow: 0 6px 16px rgba(239, 68, 68, .26);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 10px 22px rgba(239, 68, 68, .35);
+        }
+
+        .card {
+            background: rgba(2, 6, 23, .35);
+            border: 1px solid rgba(148, 163, 184, .12);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 14px;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            margin: 2px 0 10px;
+            font-weight: 700;
+            color: #e7f0ff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-sub {
+            color: var(--muted);
+            font-size: .85rem;
+            margin-top: 2px;
+        }
+
+        /* Tabs / Pages */
+        .pages {
+            display: grid;
+            gap: 14px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fade .24s ease;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: .6;
+                transform: translateY(4px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        /* Calendar */
+        .calendar {
+            margin-top: 6px;
+        }
+
+        .cal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .cal-title {
+            font-weight: 700;
+            letter-spacing: .2px;
+        }
+
+        .cal-nav {
+            display: flex;
+            gap: 6px;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(148, 163, 184, .12);
+            border: 1px solid rgba(148, 163, 184, .22);
+            color: var(--text);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+        }
+
+        .dow {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            font-size: .72rem;
+            color: var(--muted);
+            margin: 6px 0 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .day {
+            aspect-ratio: 1 / 1;
+            border-radius: 12px;
+            background: rgba(2, 6, 23, .4);
+            border: 1px solid rgba(148, 163, 184, .12);
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-end;
+            padding: 6px;
+            font-weight: 600;
+            color: #e7f0ff;
+        }
+
+        .day.muted {
+            opacity: .35;
+        }
+
+        .day.today {
+            outline: 2px solid var(--ring);
+            box-shadow: inset 0 0 0 2px rgba(14, 165, 233, .35);
+        }
+
+        .day .num {
+            position: absolute;
+            top: 6px;
+            left: 8px;
+            font-size: .85rem;
+            font-weight: 700;
+        }
+
+        .badge {
+            position: absolute;
+            right: 6px;
+            bottom: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            box-shadow: 0 0 0 2px rgba(2, 6, 23, .9);
+        }
+
+        .badge.check {
+            background: var(--success);
+        }
+
+        .badge.drink {
+            width: auto;
+            height: auto;
+            right: 2px;
+            bottom: 2px;
+        }
+
+        .badge.drink svg {
+            width: 18px;
+            height: 18px;
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35));
+        }
+
+        .legend {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            color: var(--muted);
+            font-size: .85rem;
+            margin-top: 10px;
+        }
+
+        .legend .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+        }
+
+        /* Resets list */
+        .list {
+            display: grid;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .list .item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(2, 6, 23, .45);
+            border: 1px solid rgba(148, 163, 184, .12);
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+
+        .pill {
+            font-size: .7rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, .25);
+        }
+
+        /* Achievements */
+        .ach-grid {
+            display: grid;
+            gap: 10px;
+        }
+
+        .ach-card {
+            background: rgba(2, 6, 23, .45);
+            border: 1px solid rgba(148, 163, 184, .12);
+            border-radius: 14px;
+            padding: 12px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .ach-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .ach-name {
+            font-weight: 700;
+        }
+
+        .ach-status {
+            font-size: .8rem;
+            color: var(--muted);
+        }
+
+        .bar {
+            width: 100%;
+            height: 10px;
+            border-radius: 99px;
+            background: rgba(148, 163, 184, .15);
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, .18);
+        }
+
+        .bar>span {
+            display: block;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-2));
+            box-shadow: inset 0 0 12px rgba(255, 255, 255, .15);
+            transition: width .4s ease;
+        }
+
+        .ach-card.unlocked {
+            border-color: rgba(34, 197, 94, .4);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, .18);
+        }
+
+        .ach-card.unlocked .ach-status {
+            color: #86efac;
+        }
+
+        /* Bottom Tabbar */
+        .tabbar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 30;
+            background: rgba(2, 6, 23, .7);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(148, 163, 184, .12);
+        }
+
+        .tabbar .inner {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding: 10px 12px;
+        }
+
+        .tab {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 8px;
+            border-radius: 12px;
+            color: var(--muted);
+            border: 1px solid transparent;
+            cursor: pointer;
+            background: linear-gradient(180deg, hsl(199deg 89% 10% / 14%), hsl(199deg 89% 5% / 6%));
+        }
+
+        .tab.active {
+            color: #e7f0ff;
+            border-color: rgba(148, 163, 184, .18);
+            background: linear-gradient(180deg, rgba(14, 165, 233, .14), rgba(14, 165, 233, .06));
+        }
+
+        .tab svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            display: grid;
+            place-items: center;
+            padding: 18px;
+        }
+
+        .modal .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(2, 6, 23, .65);
+            backdrop-filter: blur(3px);
+        }
+
+        .modal .sheet {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            background: rgba(15, 23, 42, .98);
+            border: 1px solid rgba(148, 163, 184, .16);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 16px;
+        }
+
+        .modal.hidden {
+            display: none;
+        }
+
+        .sheet h3 {
+            margin: 0 0 10px;
+            font-size: 1.05rem;
+        }
+
+        .sheet p {
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: .95rem;
+        }
+
+        .sheet .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 82px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(2, 6, 23, .9);
+            border: 1px solid rgba(148, 163, 184, .2);
+            color: #e7f0ff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            z-index: 80;
+        }
+
+        .toast.hidden {
+            display: none;
+        }
+
+        /* Desktop niceties */
+        @media (min-width: 720px) {
+            main {
+                padding: 24px 24px 100px;
+            }
+
+            .actions {
+                grid-template-columns: 220px 140px;
+                justify-content: start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app" role="application">
+        <header class="appbar" aria-label="App header">
+            <div class="appbar__inner">
+                <div class="logo" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="22" height="22">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 0 0 5.636 5.636m12.728 12.728A9 9 0 0 1 5.636 5.636m12.728 12.728L5.636 5.636" />
+                    </svg>
+
+                </div>
+                <div>
+                    <div class="title">I am Sober</div>
+                    <div class="subtitle">Track your alcohol-free streak</div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="pages">
+                <!-- HOME -->
+                <section id="page-home" class="page active" aria-labelledby="home-heading">
+                    <div class="hero" role="region" aria-label="Sober counter">
+                        <h1 id="home-heading">Days without alcohol</h1>
+                        <div class="counter">
+                            <div class="days" id="daysCount">0</div>
+                            <div class="label">days</div>
+                        </div>
+                        <div class="since" id="sinceText">since —</div>
+                        <div class="actions">
+                            <button id="btnOk" class="btn btn-primary" aria-label="I'm okay, check in for today">I'm okay</button>
+                            <button id="btnReset" class="btn btn-danger" aria-label="Reset counter (I drank)" title="Reset counter">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top:12px">
+                        <div class="section-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 5v14M5 12h14" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                            Quick tips
+                        </div>
+                        <div class="section-sub">Tap <strong>I'm okay</strong> once a day to mark a sober check‑in. If you drank, hit <strong>Reset</strong> to log it and start fresh. Your data is saved only on this device.</div>
+                    </div>
+                </section>
+
+                <!-- HISTORY -->
+                <section id="page-history" class="page" aria-labelledby="history-heading">
+                    <div class="card">
+                        <div class="section-title" id="history-heading">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 4h18M3 10h18M3 16h18M3 22h18" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                            Calendar
+                        </div>
+                        <div class="calendar">
+                            <div class="cal-header">
+                                <div class="cal-title" id="calTitle">—</div>
+                                <div class="cal-nav">
+                                    <button class="icon-btn" id="calPrev" aria-label="Previous month">◀</button>
+                                    <button class="icon-btn" id="calToday" aria-label="Go to current month">●</button>
+                                    <button class="icon-btn" id="calNext" aria-label="Next month">▶</button>
+                                </div>
+                            </div>
+                            <div class="dow" aria-hidden="true">
+                                <div>Mon</div>
+                                <div>Tue</div>
+                                <div>Wed</div>
+                                <div>Thu</div>
+                                <div>Fri</div>
+                                <div>Sat</div>
+                                <div>Sun</div>
+                            </div>
+                            <div class="grid" id="calGrid" role="grid" aria-label="Monthly calendar"></div>
+                            <div class="legend">
+                                <span class="dot" style="background: var(--success)"></span> Sober check‑in
+                                <span style="display:flex;align-items:center;gap:6px"><span class="dot" style="background: var(--danger)"></span> Drank (reset)</span>
+                                <span style="display:flex;align-items:center;gap:6px"><span class="dot" style="background: var(--ring)"></span> Today</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top:12px">
+                        <div class="section-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 6h16M4 12h16M4 18h16" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                            Past resets
+                        </div>
+                        <div class="section-sub">When you pressed Reset. Newest first.</div>
+                        <div class="list" id="resetList"></div>
+                    </div>
+                </section>
+
+                <!-- ACHIEVEMENTS -->
+                <section id="page-ach" class="page" aria-labelledby="achievements-heading">
+                    <div class="card">
+                        <div class="section-title" id="achievements-heading">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2l2.39 4.84 5.34.78-3.86 3.76.91 5.32L12 14.77 6.22 16.7l.91-5.32L3.27 7.62l5.34-.78L12 2z" stroke="#9ca3af" stroke-width="1.4" fill="none" />
+                            </svg>
+                            Achievements
+                        </div>
+                        <div class="section-sub"><span id="achSummary">0/20 unlocked</span>. Keep going! Progress is based on your current streak.</div>
+                    </div>
+
+                    <div class="ach-grid" id="achGrid" style="margin-top:12px"></div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Bottom tabs -->
+        <nav class="tabbar" role="tablist" aria-label="Main navigation">
+            <div class="inner">
+                <button class="tab active" data-tab="home" role="tab" aria-selected="true" aria-controls="page-home">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-10.5Z" stroke="currentColor" stroke-width="1.6" />
+                    </svg>
+                    <span>Home</span>
+                </button>
+                <button class="tab" data-tab="history" role="tab" aria-controls="page-history">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M21 6H3m18 6H3m18 6H3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                    <span>History</span>
+                </button>
+                <button class="tab" data-tab="ach" role="tab" aria-controls="page-ach">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 2l2.39 4.84 5.34.78-3.86 3.76.91 5.32L12 14.77 6.22 16.7l.91-5.32L3.27 7.62l5.34-.78L12 2z" stroke="currentColor" stroke-width="1.6" fill="none" />
+                    </svg>
+                    <span>Trophies</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Modal -->
+    <div id="resetModal" class="modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+        <div class="overlay" data-close="modal"></div>
+        <div class="sheet">
+            <h3 id="resetTitle">Confirm reset</h3>
+            <p>Did you drink alcohol? This will log <strong>today</strong> as a drink day, add it to your history, and reset your streak.</p>
+            <div class="row">
+                <button class="btn" data-close="modal" aria-label="Cancel reset">Cancel</button>
+                <button id="confirmReset" class="btn btn-danger" aria-label="Confirm reset">Yes, reset</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script>
+        // ======================
+        // Data & persistence
+        // ======================
+        const STORAGE_KEY = 'ias_data_v1';
+
+        const DEFAULT_DATA = () => ({
+            startDate: new Date().toISOString(), // streak start
+            resets: [],                          // {date, durationBeforeMs}
+            checkins: {},                        // YYYY-MM-DD: true
+            createdAt: new Date().toISOString(),
+            lastOpen: new Date().toISOString()
+        });
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return DEFAULT_DATA();
+                const data = JSON.parse(raw);
+                // Basic migration safety
+                if (!data.startDate) data.startDate = new Date().toISOString();
+                if (!data.resets) data.resets = [];
+                if (!data.checkins) data.checkins = {};
+                data.lastOpen = new Date().toISOString();
+                return data;
+            } catch (e) {
+                console.warn('Failed to load data, resetting', e);
+                return DEFAULT_DATA();
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+        }
+
+        const state = {
+            data: loadData(),
+            viewYear: new Date().getFullYear(),
+            viewMonth: new Date().getMonth(), // 0-11
+            activeTab: 'home'
+        };
+
+        // ======================
+        // Utilities
+        // ======================
+        const fmt = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+
+        function toDateKey(d) {
+            const dt = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+            const y = dt.getFullYear();
+            const m = String(dt.getMonth() + 1).padStart(2, '0');
+            const da = String(dt.getDate()).padStart(2, '0');
+            return `${y}-${m}-${da}`;
+        }
+
+        function daysBetween(start, end) {
+            const ms = end - start;
+            return Math.floor(ms / 86400000);
+        }
+
+        function durationParts(ms) {
+            const totalSec = Math.floor(ms / 1000);
+            const days = Math.floor(totalSec / 86400);
+            const hours = Math.floor((totalSec % 86400) / 3600);
+            const minutes = Math.floor((totalSec % 3600) / 60);
+            return { days, hours, minutes };
+        }
+
+        function durationHuman(ms) {
+            const { days, hours, minutes } = durationParts(ms);
+            const bits = [];
+            if (days) bits.push(days + (days === 1 ? ' day' : ' days'));
+            if (hours) bits.push(hours + (hours === 1 ? ' hour' : ' hours'));
+            if (!days && minutes) bits.push(minutes + (minutes === 1 ? ' min' : ' mins'));
+            return bits.join(', ') || 'just now';
+        }
+
+        function nowLocal() { return new Date(); }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => el.classList.add('hidden'), 2000);
+        }
+
+        // ======================
+        // Home rendering
+        // ======================
+        function renderHome() {
+            const start = new Date(state.data.startDate);
+            const now = nowLocal();
+            const days = daysBetween(new Date(start.getFullYear(), start.getMonth(), start.getDate()), new Date(now.getFullYear(), now.getMonth(), now.getDate()));
+            const ms = now - start;
+            document.getElementById('daysCount').textContent = String(days);
+            document.getElementById('sinceText').textContent = 'since ' + fmt.format(start) + ` · ${durationHuman(ms)} so far`;
+        }
+
+        // ======================
+        // Calendar rendering
+        // ======================
+        function renderCalendar() {
+            const title = new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' }).format(new Date(state.viewYear, state.viewMonth, 1));
+            document.getElementById('calTitle').textContent = title;
+
+            const grid = document.getElementById('calGrid');
+            grid.innerHTML = '';
+
+            const first = new Date(state.viewYear, state.viewMonth, 1);
+            const lastDay = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+            // Monday as first day of week. JS getDay(): 0=Sun..6=Sat. We'll map: Mon=0..Sun=6
+            const padStart = (first.getDay() + 6) % 7;
+
+            const today = nowLocal();
+            const todayKey = toDateKey(today);
+
+            const resetsSet = new Set(state.data.resets.map(r => (new Date(r.date)).toISOString()).map(iso => {
+                const d = new Date(iso);
+                return toDateKey(d);
+            }));
+            const checkins = state.data.checkins || {};
+
+            // Leading blanks
+            for (let i = 0; i < padStart; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'day muted';
+                grid.appendChild(cell);
+            }
+
+            for (let day = 1; day <= lastDay; day++) {
+                const d = new Date(state.viewYear, state.viewMonth, day);
+                const key = toDateKey(d);
+                const cell = document.createElement('div');
+                cell.className = 'day';
+                if (key === todayKey) cell.classList.add('today');
+
+                const num = document.createElement('div');
+                num.className = 'num';
+                num.textContent = day;
+                cell.appendChild(num);
+
+                if (checkins[key]) {
+                    const b = document.createElement('div');
+                    b.className = 'badge check';
+                    b.title = 'Sober check‑in';
+                    cell.appendChild(b);
+                }
+
+                if (resetsSet.has(key)) {
+                    const badge = document.createElement('div');
+                    badge.className = 'badge drink';
+                    badge.title = 'Drank (reset)';
+                    badge.innerHTML = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c3 0 6 3.4 6 7.6 0 6.2-6 11.8-6 11.8S6 15.8 6 9.6C6 5.4 9 2 12 2Z" fill="var(--danger)"/></svg>';
+                    cell.appendChild(badge);
+                }
+
+                grid.appendChild(cell);
+            }
+        }
+
+        function changeMonth(diff) {
+            let m = state.viewMonth + diff;
+            let y = state.viewYear;
+            if (m < 0) { m = 11; y--; }
+            if (m > 11) { m = 0; y++; }
+            state.viewMonth = m; state.viewYear = y;
+            renderCalendar();
+        }
+
+        // ======================
+        // Reset list
+        // ======================
+        function renderResetList() {
+            const list = document.getElementById('resetList');
+            list.innerHTML = '';
+            const items = [...state.data.resets].sort((a, b) => new Date(b.date) - new Date(a.date));
+            if (!items.length) {
+                const empty = document.createElement('div');
+                empty.className = 'section-sub';
+                empty.textContent = 'No resets yet. Stay strong!';
+                list.appendChild(empty);
+                return;
+            }
+            for (const r of items) {
+                const when = new Date(r.date);
+                const it = document.createElement('div');
+                it.className = 'item';
+                it.innerHTML = `
+          <div class="pill" style="border-color: rgba(239,68,68,.45); color:#fecaca; background: rgba(239,68,68,.06)">Reset</div>
+          <div style="display:grid; gap:4px">
+            <div style="font-weight:700">${fmt.format(when)}</div>
+            <div class="section-sub">After <strong>${durationHuman(r.durationBeforeMs)}</strong> sober</div>
+          </div>
+        `;
+                list.appendChild(it);
+            }
+        }
+
+        // ======================
+        // Achievements
+        // ======================
+        const ACHIEVEMENTS = [
+            1, 3, 5, 7, 10, 14, 21, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300, 365, 500, 730
+        ].map(d => ({ days: d, name: labelFor(d) }));
+
+        function labelFor(d) {
+            switch (d) {
+                case 1: return 'First day';
+                case 3: return '3 days';
+                case 5: return '5 days';
+                case 7: return 'One week';
+                case 10: return '10 days';
+                case 14: return 'Two weeks';
+                case 21: return 'Three weeks';
+                case 30: return 'One month';
+                case 45: return '45 days';
+                case 60: return 'Two months';
+                case 75: return '75 days';
+                case 90: return 'Three months';
+                case 120: return 'Four months';
+                case 150: return 'Five months';
+                case 180: return 'Six months';
+                case 240: return 'Eight months';
+                case 300: return 'Ten months';
+                case 365: return 'One year';
+                case 500: return '500 days';
+                case 730: return 'Two years';
+                default: return d + ' days';
+            }
+        }
+
+        function renderAchievements() {
+            const grid = document.getElementById('achGrid');
+            grid.innerHTML = '';
+            const start = new Date(state.data.startDate);
+            const now = nowLocal();
+            const days = daysBetween(new Date(start.getFullYear(), start.getMonth(), start.getDate()), new Date(now.getFullYear(), now.getMonth(), now.getDate()));
+            let unlocked = 0;
+
+            for (const a of ACHIEVEMENTS) {
+                const pct = Math.min(100, Math.round((days / a.days) * 100));
+                const ok = days >= a.days;
+                if (ok) unlocked++;
+                const card = document.createElement('div');
+                card.className = 'ach-card' + (ok ? ' unlocked' : '');
+                card.innerHTML = `
+          <div class="ach-row">
+            <div class="ach-name">${a.name}</div>
+            <div class="ach-status">${ok ? 'Unlocked' : `${pct}%`}</div>
+          </div>
+          <div class="bar" aria-label="Progress to ${a.name}"><span style="width:${pct}%"></span></div>
+          <div class="section-sub">Goal: ${a.days} ${a.days === 1 ? 'day' : 'days'} · Current: ${days} ${days === 1 ? 'day' : 'days'}</div>
+        `;
+                grid.appendChild(card);
+            }
+
+            document.getElementById('achSummary').textContent = `${unlocked}/${ACHIEVEMENTS.length} unlocked`;
+        }
+
+        // ======================
+        // Actions
+        // ======================
+        function checkInToday() {
+            const key = toDateKey(nowLocal());
+            if (state.data.checkins[key]) {
+                showToast('Already checked in today ✅');
+                return;
+            }
+            state.data.checkins[key] = true;
+            saveData();
+            renderHome();
+            renderCalendar();
+            showToast('Checked in for today 🎯');
+        }
+
+        function openResetModal() {
+            const m = document.getElementById('resetModal');
+            m.classList.remove('hidden');
+            m.setAttribute('aria-hidden', 'false');
+            // focus confirm by default
+            document.getElementById('confirmReset').focus();
+        }
+
+        function closeResetModal() {
+            const m = document.getElementById('resetModal');
+            m.classList.add('hidden');
+            m.setAttribute('aria-hidden', 'true');
+            document.getElementById('btnReset').focus();
+        }
+
+        function doReset() {
+            const now = nowLocal();
+            const prevStart = new Date(state.data.startDate);
+            const duration = now - prevStart;
+            state.data.resets.push({ date: now.toISOString(), durationBeforeMs: duration });
+            state.data.startDate = now.toISOString();
+            // optional: mark today as a reset (drank). Checkin removed for today if any.
+            const todayKey = toDateKey(now);
+            delete state.data.checkins[todayKey];
+            saveData();
+            closeResetModal();
+            renderHome();
+            renderCalendar();
+            renderResetList();
+            renderAchievements();
+            showToast('Logged a reset. Fresh start 🌱');
+        }
+
+        // ======================
+        // Tabs
+        // ======================
+        function setTab(id) {
+            state.activeTab = id;
+            document.querySelectorAll('.tab').forEach(btn => {
+                const active = btn.dataset.tab === id;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(`page-${id}`).classList.add('active');
+        }
+
+        // ======================
+        // Wire up events
+        // ======================
+        document.getElementById('btnOk').addEventListener('click', checkInToday);
+        document.getElementById('btnReset').addEventListener('click', openResetModal);
+        document.getElementById('confirmReset').addEventListener('click', doReset);
+        document.querySelectorAll('[data-close="modal"]').forEach(el => el.addEventListener('click', closeResetModal));
+
+        document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
+
+        document.getElementById('calPrev').addEventListener('click', () => changeMonth(-1));
+        document.getElementById('calNext').addEventListener('click', () => changeMonth(1));
+        document.getElementById('calToday').addEventListener('click', () => { const t = nowLocal(); state.viewMonth = t.getMonth(); state.viewYear = t.getFullYear(); renderCalendar(); });
+
+        // Close modal on overlay click or Escape
+        document.getElementById('resetModal').addEventListener('click', (e) => {
+            if (e.target.dataset.close === 'modal') closeResetModal();
+        });
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.getElementById('resetModal').classList.contains('hidden')) closeResetModal(); });
+
+        // ======================
+        // Initial render
+        // ======================
+        function init() {
+            const t = nowLocal();
+            state.viewYear = t.getFullYear();
+            state.viewMonth = t.getMonth();
+            renderHome();
+            renderCalendar();
+            renderResetList();
+            renderAchievements();
+        }
+
+        init();
+    </script>
+</body>
+
+</html>
